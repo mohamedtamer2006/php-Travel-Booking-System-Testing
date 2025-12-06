@@ -1,0 +1,82 @@
+<html>
+<head>
+<title>FlightsBookingPage.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FlightsBookingPage.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">Pages</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">ExpectedConditions</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">WebDriverWait</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">Duration</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">FlightsBookingPage </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">WebDriver driver</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">WebDriverWait wait</span><span class="s2">;</span>
+
+    <span class="s3">// these locators will likely need adjustments depending on the booking form structure</span>
+    <span class="s0">private final </span><span class="s1">By username </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;first_name&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By email </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;email&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By phone </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;phone&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By passport </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;passport&quot;</span><span class="s2">);</span>
+
+    <span class="s0">private final </span><span class="s1">By confirmBookingBtn </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">cssSelector</span><span class="s2">(</span><span class="s4">&quot;button[type='submit'].btn.btn-primary&quot;</span><span class="s2">);</span>
+
+    <span class="s0">public </span><span class="s1">FlightsBookingPage</span><span class="s2">(</span><span class="s1">WebDriver driver</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">driver </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">wait </span><span class="s2">= </span><span class="s0">new </span><span class="s1">WebDriverWait</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">, </span><span class="s1">Duration</span><span class="s2">.</span><span class="s1">ofSeconds</span><span class="s2">(</span><span class="s5">15</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">fillPassengerDetails</span><span class="s2">(</span><span class="s1">String name</span><span class="s2">, </span><span class="s1">String mail</span><span class="s2">) {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOfElementLocated</span><span class="s2">(</span><span class="s1">username</span><span class="s2">));</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">username</span><span class="s2">).</span><span class="s1">clear</span><span class="s2">();</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">username</span><span class="s2">).</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">name</span><span class="s2">);</span>
+
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">email</span><span class="s2">).</span><span class="s1">clear</span><span class="s2">();</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">email</span><span class="s2">).</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">mail</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">enterPhone</span><span class="s2">(</span><span class="s1">String p</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">WebElement el </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">phone</span><span class="s2">);</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">p</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NoSuchElementException ignored</span><span class="s2">) {}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">enterPassport</span><span class="s2">(</span><span class="s1">String p</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">WebElement el </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">passport</span><span class="s2">);</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">p</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NoSuchElementException ignored</span><span class="s2">) {}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">confirmBooking</span><span class="s2">() {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">elementToBeClickable</span><span class="s2">(</span><span class="s1">confirmBookingBtn</span><span class="s2">));</span>
+            <span class="s1">WebElement btn </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">confirmBookingBtn</span><span class="s2">);</span>
+            <span class="s2">((</span><span class="s1">JavascriptExecutor</span><span class="s2">) </span><span class="s1">driver</span><span class="s2">).</span><span class="s1">executeScript</span><span class="s2">(</span><span class="s4">&quot;arguments[0].click();&quot;</span><span class="s2">, </span><span class="s1">btn</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

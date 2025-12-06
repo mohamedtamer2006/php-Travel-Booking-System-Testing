@@ -1,0 +1,81 @@
+<html>
+<head>
+<title>FlightsResultsPage.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FlightsResultsPage.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">Pages</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">ExpectedConditions</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">WebDriverWait</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">Duration</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">FlightsResultsPage </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">WebDriver driver</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">WebDriverWait wait</span><span class="s2">;</span>
+
+
+    <span class="s0">private final </span><span class="s1">By flightCards </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">cssSelector</span><span class="s2">(</span><span class="s3">&quot;a.hover-primary.rounded-4.d-flex.p-3.px-4.fadeout.waves-effect&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By priceSmall </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">cssSelector</span><span class="s2">(</span><span class="s3">&quot;div.col-5.d-flex.flex-column.align-items-end p.m-0.text-muted small&quot;</span><span class="s2">);</span>
+
+    <span class="s0">public </span><span class="s1">FlightsResultsPage</span><span class="s2">(</span><span class="s1">WebDriver driver</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">driver </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">wait </span><span class="s2">= </span><span class="s0">new </span><span class="s1">WebDriverWait</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">, </span><span class="s1">Duration</span><span class="s2">.</span><span class="s1">ofSeconds</span><span class="s2">(</span><span class="s4">15</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public boolean </span><span class="s1">hasResults</span><span class="s2">() {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOfElementLocated</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">));</span>
+            <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">WebElement</span><span class="s2">&gt; </span><span class="s1">list </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElements</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">list</span><span class="s2">.</span><span class="s1">size</span><span class="s2">() &gt; </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">TimeoutException toe</span><span class="s2">) {</span>
+            <span class="s0">return false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">selectFirstFlight</span><span class="s2">() {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOfElementLocated</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">));</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">WebElement</span><span class="s2">&gt; </span><span class="s1">list </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElements</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">list</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) </span><span class="s0">throw new </span><span class="s1">NoSuchElementException</span><span class="s2">(</span><span class="s3">&quot;No flights found&quot;</span><span class="s2">);</span>
+        <span class="s1">WebElement first </span><span class="s2">= </span><span class="s1">list</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">0</span><span class="s2">);</span>
+        <span class="s2">((</span><span class="s1">JavascriptExecutor</span><span class="s2">) </span><span class="s1">driver</span><span class="s2">).</span><span class="s1">executeScript</span><span class="s2">(</span><span class="s3">&quot;arguments[0].scrollIntoView(true);&quot;</span><span class="s2">, </span><span class="s1">first</span><span class="s2">);</span>
+        <span class="s2">((</span><span class="s1">JavascriptExecutor</span><span class="s2">) </span><span class="s1">driver</span><span class="s2">).</span><span class="s1">executeScript</span><span class="s2">(</span><span class="s3">&quot;arguments[0].click();&quot;</span><span class="s2">, </span><span class="s1">first</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public double</span><span class="s2">[] </span><span class="s1">getPrices</span><span class="s2">() {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOfElementLocated</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">));</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">WebElement</span><span class="s2">&gt; </span><span class="s1">cards </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElements</span><span class="s2">(</span><span class="s1">flightCards</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">cards</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">().</span><span class="s1">mapToDouble</span><span class="s2">(</span><span class="s1">card -&gt; </span><span class="s2">{</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">WebElement priceEl </span><span class="s2">= </span><span class="s1">card</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">cssSelector</span><span class="s2">(</span><span class="s3">&quot;div.col-5.d-flex.flex-column.align-items-end p.m-0.text-muted small&quot;</span><span class="s2">));</span>
+                <span class="s1">String txt </span><span class="s2">= </span><span class="s1">priceEl</span><span class="s2">.</span><span class="s1">getText</span><span class="s2">(); </span><span class="s5">// e.g. &quot;From USD 100.00&quot;</span>
+                <span class="s5">// extract number</span>
+                <span class="s1">String num </span><span class="s2">= </span><span class="s1">txt</span><span class="s2">.</span><span class="s1">replaceAll</span><span class="s2">(</span><span class="s3">&quot;[^0-9</span><span class="s0">\\</span><span class="s3">.]&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                <span class="s0">return </span><span class="s1">Double</span><span class="s2">.</span><span class="s1">parseDouble</span><span class="s2">(</span><span class="s1">num</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+                <span class="s0">return </span><span class="s1">Double</span><span class="s2">.</span><span class="s1">NaN</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}).</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">d -&gt; </span><span class="s2">!</span><span class="s1">Double</span><span class="s2">.</span><span class="s1">isNaN</span><span class="s2">(</span><span class="s1">d</span><span class="s2">)).</span><span class="s1">toArray</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

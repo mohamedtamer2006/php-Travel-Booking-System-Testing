@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>FlightsBookingTest.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FlightsBookingTest.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">Tests</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">Base</span><span class="s2">.</span><span class="s1">BaseTest</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">Pages</span><span class="s2">.</span><span class="s1">FlightsBookingPage</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">Pages</span><span class="s2">.</span><span class="s1">FlightsResultsPage</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">Pages</span><span class="s2">.</span><span class="s1">FlightsSearchPage</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">testng</span><span class="s2">.</span><span class="s1">annotations</span><span class="s2">.</span><span class="s1">Test</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">FlightsBookingTest </span><span class="s0">extends </span><span class="s1">BaseTest </span><span class="s2">{</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testCompleteBookingFlow</span><span class="s2">() {</span>
+        <span class="s1">FlightsSearchPage search </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FlightsSearchPage</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">);</span>
+        <span class="s1">search</span><span class="s2">.</span><span class="s1">open</span><span class="s2">();</span>
+        <span class="s1">search</span><span class="s2">.</span><span class="s1">searchOneWay</span><span class="s2">(</span><span class="s3">&quot;Delhi&quot;</span><span class="s2">, </span><span class="s3">&quot;Moscow&quot;</span><span class="s2">, </span><span class="s3">&quot;06-12-2025&quot;</span><span class="s2">);</span>
+
+        <span class="s1">FlightsResultsPage results </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FlightsResultsPage</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">results</span><span class="s2">.</span><span class="s1">hasResults</span><span class="s2">()) {</span>
+            <span class="s0">throw new </span><span class="s1">AssertionError</span><span class="s2">(</span><span class="s3">&quot;No flights found to continue booking test.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">results</span><span class="s2">.</span><span class="s1">selectFirstFlight</span><span class="s2">();</span>
+
+        <span class="s1">FlightsBookingPage booking </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FlightsBookingPage</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">);</span>
+
+        <span class="s4">// fill required fields (these locators were guessed; update if your page differs)</span>
+        <span class="s1">booking</span><span class="s2">.</span><span class="s1">fillPassengerDetails</span><span class="s2">(</span><span class="s3">&quot;Mohamed Tamer&quot;</span><span class="s2">, </span><span class="s3">&quot;mohamed.tamer@example.com&quot;</span><span class="s2">);</span>
+        <span class="s1">booking</span><span class="s2">.</span><span class="s1">enterPhone</span><span class="s2">(</span><span class="s3">&quot;01200660007&quot;</span><span class="s2">);</span>
+        <span class="s1">booking</span><span class="s2">.</span><span class="s1">enterPassport</span><span class="s2">(</span><span class="s3">&quot;4685221257954&quot;</span><span class="s2">);</span>
+        <span class="s1">booking</span><span class="s2">.</span><span class="s1">confirmBooking</span><span class="s2">();</span>
+
+
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

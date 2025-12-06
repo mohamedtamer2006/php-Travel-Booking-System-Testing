@@ -1,0 +1,115 @@
+<html>
+<head>
+<title>FlightsSearchPage.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FlightsSearchPage.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">Pages</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">ExpectedConditions</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">WebDriverWait</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">Duration</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">FlightsSearchPage </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">WebDriver driver</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">WebDriverWait wait</span><span class="s2">;</span>
+
+    <span class="s3">// locators based on your html snippets</span>
+    <span class="s0">private final </span><span class="s1">By fromInput </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;from&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By toInput </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(</span><span class="s4">&quot;to&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By departInput </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;departure&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">By searchBtn </span><span class="s2">= </span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;flights-search&quot;</span><span class="s2">);</span>
+
+    <span class="s0">public </span><span class="s1">FlightsSearchPage</span><span class="s2">(</span><span class="s1">WebDriver driver</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">driver </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">wait </span><span class="s2">= </span><span class="s0">new </span><span class="s1">WebDriverWait</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">, </span><span class="s1">Duration</span><span class="s2">.</span><span class="s1">ofSeconds</span><span class="s2">(</span><span class="s5">15</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">open</span><span class="s2">() {</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">&quot;https://phptravels.net/flights&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">enterFrom</span><span class="s2">(</span><span class="s1">String from</span><span class="s2">) {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">elementToBeClickable</span><span class="s2">(</span><span class="s1">fromInput</span><span class="s2">));</span>
+        <span class="s1">WebElement el </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">fromInput</span><span class="s2">);</span>
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">from</span><span class="s2">);</span>
+
+
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">Thread</span><span class="s2">.</span><span class="s1">sleep</span><span class="s2">(</span><span class="s5">400</span><span class="s2">);</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">Keys</span><span class="s2">.</span><span class="s1">ENTER</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">InterruptedException ignored</span><span class="s2">) {}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">enterTo</span><span class="s2">(</span><span class="s1">String to</span><span class="s2">) {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">elementToBeClickable</span><span class="s2">(</span><span class="s1">toInput</span><span class="s2">));</span>
+        <span class="s1">WebElement el </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">toInput</span><span class="s2">);</span>
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">to</span><span class="s2">);</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">Thread</span><span class="s2">.</span><span class="s1">sleep</span><span class="s2">(</span><span class="s5">400</span><span class="s2">);</span>
+            <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">Keys</span><span class="s2">.</span><span class="s1">ENTER</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">InterruptedException ignored</span><span class="s2">) {}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">enterDeparture</span><span class="s2">(</span><span class="s1">String date</span><span class="s2">) {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOfElementLocated</span><span class="s2">(</span><span class="s1">departInput</span><span class="s2">));</span>
+        <span class="s1">WebElement el </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">departInput</span><span class="s2">);</span>
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">date</span><span class="s2">);</span>
+
+        <span class="s1">el</span><span class="s2">.</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">Keys</span><span class="s2">.</span><span class="s1">ESCAPE</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">clickSearch</span><span class="s2">() {</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">elementToBeClickable</span><span class="s2">(</span><span class="s1">searchBtn</span><span class="s2">));</span>
+        <span class="s1">WebElement btn </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">searchBtn</span><span class="s2">);</span>
+
+        <span class="s3">// click robustly using JS</span>
+        <span class="s2">((</span><span class="s1">JavascriptExecutor</span><span class="s2">) </span><span class="s1">driver</span><span class="s2">).</span><span class="s1">executeScript</span><span class="s2">(</span><span class="s4">&quot;arguments[0].scrollIntoView(true);&quot;</span><span class="s2">, </span><span class="s1">btn</span><span class="s2">);</span>
+        <span class="s2">((</span><span class="s1">JavascriptExecutor</span><span class="s2">) </span><span class="s1">driver</span><span class="s2">).</span><span class="s1">executeScript</span><span class="s2">(</span><span class="s4">&quot;arguments[0].click();&quot;</span><span class="s2">, </span><span class="s1">btn</span><span class="s2">);</span>
+
+        <span class="s3">// wait a bit for navigation to results</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">Thread</span><span class="s2">.</span><span class="s1">sleep</span><span class="s2">(</span><span class="s5">800</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">InterruptedException ignored</span><span class="s2">) {}</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public void </span><span class="s1">searchOneWay</span><span class="s2">(</span><span class="s1">String from</span><span class="s2">, </span><span class="s1">String to</span><span class="s2">, </span><span class="s1">String departDate</span><span class="s2">) {</span>
+        <span class="s1">enterFrom</span><span class="s2">(</span><span class="s1">from</span><span class="s2">);</span>
+        <span class="s1">enterTo</span><span class="s2">(</span><span class="s1">to</span><span class="s2">);</span>
+        <span class="s1">enterDeparture</span><span class="s2">(</span><span class="s1">departDate</span><span class="s2">);</span>
+        <span class="s1">clickSearch</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public boolean </span><span class="s1">isSearchSuccessful</span><span class="s2">() {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">return </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">getCurrentUrl</span><span class="s2">().</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;/flights/&quot;</span><span class="s2">) || </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">getPageSource</span><span class="s2">().</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;Flights&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+            <span class="s0">return false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

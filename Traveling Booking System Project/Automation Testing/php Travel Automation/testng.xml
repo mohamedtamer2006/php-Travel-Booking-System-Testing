@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">PastDate"/><include name="testSameDayBooking"/><include name="testMultipleTravellers"/>
+</methods>
+        </class><class name="Tests.CarsSearchTest"><methods><include name="testValidSearch"/></methods></class><class name="Tests.CarsValidationTest"><methods><include name="testEmptyPickupCity"/><include name="testEmptyDropCity"/><include name="testZeroTravelers"/><include name="testEmptyDates"/></methods></class></classes>
+        </test>
+        </suite>
